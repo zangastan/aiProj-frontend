@@ -3,9 +3,18 @@ import Login from './views/Login.vue';
 </script>
 
 <template>
+  <div class="bg-[url('bg.jpg')] h-full">
   <Login/>
+  </div>
 </template>
 
-<style scoped>
-
+<style>
+    body {
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-blend-mode: darken;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: bottom;
+    }
 </style>
