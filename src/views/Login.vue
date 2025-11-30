@@ -18,9 +18,10 @@
       />
       <div class="m-auto mt-5">
         <button
+        @click="submitForm"
           class="w-full p-2 font-bold text-md text-white bg-amber-900/60 rounded-xl transition-transform cursor-pointer hover:scale-102"
         >
-          Login
+          {{isLoading ? "Loggin In..." : "Login"}}
         </button>
       </div>
 
@@ -37,11 +38,27 @@
 <script setup>
 import { ref } from "vue";
 import InputFields from "../components/InputFields.vue";
+import { baseUrl } from "../utils/baseUrl";
+import axios from "axios"
 
+const isLoading = ref(false)
 const formData = ref({
   email: "",
   password: "",
 });
+
+const submitForm = async () => {
+  isLoading.value = true;
+  // if(formData.value.email == "" || formData.value.password == "")
+    try{
+    const {data} = axios.post(`${baseUrl}/users/login`, formData.value)
+    console.log(data)
+    isLoading.value = false;
+    }catch(error){
+      console.log(error)
+    }
+}
+
 </script>
 <style scoped>
     body {

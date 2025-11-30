@@ -8,10 +8,11 @@
         
         >E-mail:</label> -->
     <input
-      class="w-full p-2 border-1 rounded-md border-amber-900"
+      class="w-full border-1 p-2 rounded-md border-amber-900"
       :placeholder="placeholder"
       :type="type"
-      :v-model="modelValue"
+      :value="modelValue"
+      @input="$emit('update:modelValue', $event.target.value)"
       required
     />
   </div>
