@@ -2,9 +2,9 @@
   <div class="w-full max-w-md mx-auto mt-6 p-4">
 
     <!-- Page Title -->
-    <h1 class="mb-6 text-xl md:text-2xl font-semibold text-amber-700 text-center">
+    <!-- <h1 class="mb-6 text-xl md:text-2xl font-semibold text-amber-700 text-center">
       Price Summary Predictions
-    </h1>
+    </h1> -->
 
     <!-- Top Section: Item Select + Prediction Summary -->
     <div class="flex flex-row gap-5 md:flex-row">

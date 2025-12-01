@@ -1,4 +1,5 @@
 <script setup>
+import Navbar from './components/Navbar.vue';
 import Categories from './views/Categories.vue';
 import Expenses from './views/Expenses.vue';
 import Login from './views/Login.vue';
@@ -6,15 +7,12 @@ import PricePrediction from './views/PricePrediction.vue';
 </script>
 
 <template>
-  <div class="bg-[url('bg.jpg')] h-full">
-  <!-- <Login/> -->
+  <Navbar/>
+
+  <div class="z-20">
+  <router-view/>
   </div>
 
-  <div class="mt-5">
-    <!-- <Categories/> -->
-     <!-- <Expenses/> -->
-      <PricePrediction/>
-  </div>
 </template>
 
 <style>

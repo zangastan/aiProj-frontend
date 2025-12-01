@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-full m-auto mt-10">
 
-    <h1 class="mb-6 text-2xl font-bold text-amber-900 text-center">Expenses</h1>
+    <!-- <h1 class="mb-6 text-2xl font-bold text-amber-900 text-center">Expenses</h1> -->
 
     <!-- ADD EXPENSE FORM -->
     <div class="max-w-md p-5 mb-6 m-auto bg-white/50 rounded-xl shadow-md">
