@@ -12,7 +12,7 @@
       <router-link
         to="/"
         class="p-2 text-white text-lg rounded-lg cursor-pointer"
-        >Monalisa</router-link
+        >{{ user?.full_name || 'Guest' }}</router-link
       >
     </div>
   </div>
@@ -29,8 +29,8 @@
           class="h-16 w-16 bg-amber-600/80 rounded-full cover"
         />
         <div class="flex flex-col text-white">
-          <p class="text-lg font-bold">Monalisa</p>
-          <p class="text-md">monalisa@gmail.com</p>
+          <p class="text-lg font-bold">{{ user?.full_name || 'Guest' }}</p>
+          <p class="text-sm text-leading">{{ user?.email || 'Guest' }}</p>
         </div>
         <img
           @click="openNavigation"
@@ -43,7 +43,7 @@
       <div class="flex flex-col gap-3">
         <router-link
           @click="openNavigation"
-          to="/"
+          to="/dashboard"
           class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
         >
           <img :src="home" class="h-8 w-8" />
@@ -66,54 +66,109 @@
           Predictions</router-link
         >
         <router-link
-   
+          @click="openNavigation"
+          to="/recommendations"
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+        >
+          <img :src="financesIcon" class="h-8 w-8" />
+          Recommendations
+        </router-link>
+        <router-link
+          @click="openNavigation"
+          to="/advices"
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+        >
+          <img :src="financesIcon" class="h-8 w-8" />
+          Advices
+        </router-link>
+        <router-link
           @click="openNavigation"
           to="/financial-health"
           class="flex flex-row p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer gap-2 items-center-safe"
           >
                <img :src="financesIcon" class="h-8 w-8"/>
-          Financial Health
-          </router-link
+          Financial Health</router-link
         >
-
-        <router-link
-          @click="openNavigation"
-          to="/logout"
-          class="flex flex-row p-2 text-white text-lg bg-red-600 rounded-lg cursor-pointer gap-5 fixed bottom-5"
-        >
-          
-          <img :src="logout" class="h-8 w-8"
-        /></router-link>
-
-        <router-link
+      <router-link
           @click="openNavigation"
           to="/profile"
-          class="flex flex-row p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer gap-2 items-center-safe"
-          >
-          <img :src="profileUserIcon" class="h-8 w-8"/>
-          Profile</router-link
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
         >
+       <img :src="profileUserIcon" class="h-8 w-8"/>
+          Profile
+        </router-link>
+
+
+        <a
+          @click="handleLogout"
+          class="flex flex-row p-2 text-white text-lg bg-red-600 rounded-lg cursor-pointer gap-5 fixed bottom-5"
+        >
+          <img :src="logoutIcon" class="h-8 w-8"/>
+          <span v-if="openNav" class="ml-2">Logout</span>
+        </a>
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
-import profileUserIcon from "../assets/profile-icon.svg?component";
-import menuIcon from "../assets/menu-icon.svg?component";
-import closeIcon from "../assets/close-x-svgrepo-com.svg?component";
-import logout from "../assets/logout-svgrepo-com.svg?component";
-import home from "../assets/home-svgrepo-com.svg?component";
-import financesIcon from "../assets/financial-bars-stats-svgrepo-com.svg"
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref, type Ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import expenses from "../assets/corp-interest-expenses-svgrepo-com.svg";
+import menuIcon from "../assets/menu-icon.svg";
+import closeIcon from "../assets/close-x-svgrepo-com.svg";
+import home from "../assets/home-svgrepo-com.svg";
 import predictionIcons from "../assets/ai-explainability-svgrepo-com.svg";
-import expenses from"../assets/corp-interest-expenses-svgrepo-com.svg";
-import { ref } from "vue";
-import { useRoute } from "vue-router";
+import financesIcon from "../assets/financial-bars-stats-svgrepo-com.svg";
+import profileUserIcon from "../assets/profile-circle-svgrepo-com.svg";
+import logoutIcon from "../assets/logout-svgrepo-com.svg";
+
+interface User {
+  full_name: string;
+  email?: string;
+  user_metadata?: {
+    full_name?: string;
+  };
+}
+
+const user: Ref<User | null> = ref(null);
 
 const route = useRoute();
+const router = useRouter();
 const openNav = ref(false);
 
 const openNavigation = () => {
   openNav.value = !openNav.value;
 };
+
+const updateUser = () => {
+  const storedUser = localStorage.getItem("user");
+  if (storedUser) {
+    const parsed = JSON.parse(storedUser);
+    // Handle both direct property and metadata structure
+    user.value = {
+      ...parsed,
+      full_name: parsed.user_metadata?.full_name || parsed.full_name || 'Guest'
+    };
+  } else {
+    user.value = null;
+  }
+};
+
+const handleLogout = () => {
+  localStorage.removeItem("user");
+  localStorage.removeItem("access_token");
+  user.value = null;
+  openNav.value = false;
+  router.push("/login");
+};
+
+onMounted(() => {
+  updateUser();
+  window.addEventListener('user-updated', updateUser);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('user-updated', updateUser);
+});
 </script>

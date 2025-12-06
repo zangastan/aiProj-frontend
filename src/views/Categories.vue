@@ -42,15 +42,21 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import EditItem from "../components/EditItems.vue";
 import PriceHistoryChart from "../components/charts/PriceHistoryChart.vue";
+import api from "../api";
 
-const items = ref([
-  { cat: "Food", name: "Rice" },
-  { cat: "Food", name: "Sugar" },
-  { cat: "Health", name: "Daily Checkups" },
-]);
+const items = ref([]);
+
+onMounted(async () => {
+  try {
+    const { data } = await api.get('/ai/items');
+    items.value = data;
+  } catch (error) {
+    console.error("Failed to fetch items:", error);
+  }
+});
 
 const selectedItem = ref(null);
 

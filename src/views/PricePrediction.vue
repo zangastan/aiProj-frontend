@@ -1,144 +1,195 @@
 <template>
-  <div class="w-full max-w-md mx-auto mt-6 p-4">
+  <div class="w-full max-w-4xl mx-auto mt-6 p-4">
+    <!-- Header -->
+    <div class="mb-8 text-center">
+      <h1 class="text-3xl font-bold text-amber-900">Food Price Prediction Engine</h1>
+      <p class="text-gray-600 mt-2">AI-powered forecasts for food prices in your market.</p>
+    </div>
 
-    <!-- Page Title -->
-    <!-- <h1 class="mb-6 text-xl md:text-2xl font-semibold text-amber-700 text-center">
-      Price Summary Predictions
-    </h1> -->
-
-    <!-- Top Section: Item Select + Prediction Summary -->
-    <div class="flex flex-row gap-5 md:flex-row">
-
-      <!-- Select Item -->
-      <div class="flex-1 p-4 bg-white/70 rounded-xl shadow-md backdrop-blur-md">
-        <h4 class="mb-3 text-lg font-semibold text-amber-900">Select Item</h4>
-
-        <select
-          v-model="form.item"
-          class="w-full px-3 py-2 bg-white border border-amber-900 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+    <!-- Controls Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <!-- Market Selector -->
+      <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-amber-500">
+        <label class="block text-sm font-bold text-gray-700 mb-2">Select Market (City)</label>
+        <select 
+          v-model="selectedMarket" 
+          @change="fetchPrediction"
+          class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-gray-50"
         >
-          <option disabled value="">-- Choose Item --</option>
-          <option value="Rice">Rice</option>
-          <option value="Maize">Maize</option>
-          <option value="Sugar">Sugar</option>
+          <option v-for="market in markets" :key="market" :value="market">{{ market }}</option>
         </select>
       </div>
 
-      <!-- Prediction Summary -->
-      <div class="flex-1 p-4 bg-amber-100/90 rounded-xl shadow-md backdrop-blur-md">
-        <h4 class="text-md font-semibold text-amber-900">Prediction Summary</h4>
-
-        <div class="flex flex-col mt-4 text-gray-700 gap-2">
-          <p class="font-medium text-sm md:text-sm">Expected Increase</p>
-          <p class="text-xl md:text-2xl font-bold text-amber-700">
-            {{ predictionSummary }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Historical Price Chart Section -->
-    <div class="mt-8 p-4 bg-white/70 rounded-xl shadow-md">
-      <h4 class="mb-3 text-lg font-semibold text-amber-900 text-center md:text-left">
-        Historical Price Trend
-      </h4>
-
-      <PriceHistoryChart :prices="dummyChartData" />
-    </div>
-
-    <!-- Insight Panel -->
-    <div class="mt-8 max-w-md m-auto p-4 bg-white/70 rounded-xl shadow-md">
-
-      <h2 class="mb-4 text-lg md:text-xl font-semibold text-amber-900 text-center">
-        Item Insights
-      </h2>
-
-      <!-- Recent Prices -->
-      <div class="flex justify-between mb-4 flex-wrap gap-4 text-center">
-        <div class="flex-1">
-          <p class="text-gray-500 text-sm md:text-base">Last Month</p>
-          <p class="text-lg md:text-xl font-bold">{{ insights.lastMonth }} MK</p>
-        </div>
-        <div class="flex-1">
-          <p class="text-gray-500 text-sm md:text-base">This Month</p>
-          <p class="text-lg md:text-xl font-bold">{{ insights.thisMonth }} MK</p>
-        </div>
-        <div class="flex-1">
-          <p class="text-gray-500 text-sm md:text-base">Change</p>
-          <p
-            class="text-lg md:text-xl font-bold"
-            :class="insights.change > 0 ? 'text-red-600' : 'text-green-600'"
-          >
-            {{ insights.change }}%
-          </p>
-        </div>
-      </div>
-
-      <!-- Volatility Badge -->
-      <div class="mb-4 text-center">
-        <p class="text-sm md:text-base text-gray-600 mb-1">Price Volatility</p>
-        <span
-          class="px-3 py-1 rounded-full text-white text-sm md:text-base"
-          :class="{
-            'bg-green-600': insights.volatility === 'Low',
-            'bg-yellow-500': insights.volatility === 'Medium',
-            'bg-red-600': insights.volatility === 'High'
-          }"
+      <!-- Commodity Selector -->
+      <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-green-500">
+        <label class="block text-sm font-bold text-gray-700 mb-2">Select Food Item</label>
+        <select 
+          v-model="selectedItem" 
+          @change="fetchPrediction"
+          class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-gray-50"
         >
-          {{ insights.volatility }}
-        </span>
+          <option v-for="item in commodities" :key="item" :value="item">{{ item }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div v-if="loading" class="text-center py-20">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-amber-600 mx-auto mb-4"></div>
+      <p class="text-gray-600 font-medium">Analyzing market data...</p>
+    </div>
+
+    <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Left Column: Prediction Card -->
+      <div class="lg:col-span-1 space-y-6">
+        <div class="bg-gradient-to-br from-amber-900 to-amber-800 rounded-2xl shadow-lg p-6 text-white relative overflow-hidden">
+          <div class="relative z-10">
+            <h3 class="text-amber-200 text-sm font-bold uppercase tracking-wider mb-1">Forecast</h3>
+            <h2 class="text-3xl font-bold mb-4">{{ selectedItem }}</h2>
+            
+            <div class="flex justify-between items-end mb-6">
+              <div>
+                <p class="text-amber-200 text-xs mb-1">Current Price</p>
+                <p class="text-2xl font-bold">MK {{ prediction?.current_price?.toLocaleString() }}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-amber-200 text-xs mb-1">Predicted (30 Days)</p>
+                <p class="text-2xl font-bold">MK {{ prediction?.predicted_price?.toLocaleString() }}</p>
+              </div>
+            </div>
+
+            <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm">Expected Change</span>
+                <span 
+                  class="font-bold text-lg"
+                  :class="prediction?.predicted_increase > 0 ? 'text-red-300' : 'text-green-300'"
+                >
+                  {{ prediction?.predicted_increase > 0 ? '↑' : '↓' }} {{ Math.abs(prediction?.predicted_increase) }}%
+                </span>
+              </div>
+              <div class="w-full bg-black/20 rounded-full h-2">
+                <div class="bg-amber-400 h-2 rounded-full" :style="`width: ${prediction?.confidence * 100}%`"></div>
+              </div>
+              <p class="text-xs text-amber-200 mt-2 text-right">{{ (prediction?.confidence * 100).toFixed(0) }}% Confidence</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Volatility Indicator -->
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+          <h3 class="font-bold text-gray-800 mb-4">Market Volatility</h3>
+          <div class="flex items-center gap-4">
+            <div 
+              class="h-12 w-12 rounded-full flex items-center justify-center text-2xl"
+              :class="getVolatilityColor(prediction?.predicted_increase)"
+            >
+              {{ getVolatilityIcon(prediction?.predicted_increase) }}
+            </div>
+            <div>
+              <p class="font-bold text-gray-800">{{ getVolatilityLabel(prediction?.predicted_increase) }}</p>
+              <p class="text-sm text-gray-500">Based on historical fluctuations</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Market Comparison -->
-      <div class="mb-4">
-        <p class="text-sm md:text-base text-gray-600 mb-2">Market Comparison</p>
-        <ul class="text-sm md:text-base">
-          <li class="flex justify-between border-b py-1">
-            <span>Lilongwe</span>
-            <span>{{ insights.markets.Lilongwe }} MK</span>
-          </li>
-          <li class="flex justify-between border-b py-1">
-            <span>Blantyre</span>
-            <span>{{ insights.markets.Blantyre }} MK</span>
-          </li>
-          <li class="flex justify-between border-b py-1">
-            <span>Mzuzu</span>
-            <span>{{ insights.markets.Mzuzu }} MK</span>
-          </li>
-        </ul>
+      <!-- Right Column: Historical Chart -->
+      <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-md">
+        <h3 class="font-bold text-gray-800 mb-6 flex justify-between items-center">
+          <span>Price Trend History</span>
+          <span class="text-sm font-normal text-gray-500">Last 12 Months</span>
+        </h3>
+        <div class="h-80">
+          <PriceHistoryChart v-if="chartData.dates.length > 0" :prices="chartData" />
+          <div v-else class="h-full flex items-center justify-center text-gray-400">
+            No historical data available for this selection.
+          </div>
+        </div>
       </div>
 
-      <!-- Recommendation -->
-      <div class="p-3 rounded-lg bg-amber-100 text-amber-900 text-sm md:text-base">
-        <p class="font-semibold mb-1">Recommendation</p>
-        <p>{{ insights.recommendation }}</p>
-      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref, onMounted } from "vue";
 import PriceHistoryChart from "../components/charts/PriceHistoryChart.vue";
+import api from "../api";
 
-const form = ref({ item: "" });
+const loading = ref(true);
+const markets = ref([]);
+const commodities = ref([]);
+const selectedMarket = ref("Lilongwe");
+const selectedItem = ref("Maize");
+const prediction = ref(null);
+const chartData = ref({ dates: [], prices: [] });
 
-// Dummy prediction summary data
-const predictionData = { Rice: "12% next month", Maize: "8% next month", Sugar: "5% next month" };
+const fetchOptions = async () => {
+  try {
+    const [marketsRes, commoditiesRes] = await Promise.all([
+      api.get('/ai/markets'),
+      api.get('/ai/commodities')
+    ]);
+    markets.value = marketsRes.data;
+    commodities.value = commoditiesRes.data;
+    
+    // Set defaults if available
+    if (markets.value.includes("Lilongwe")) selectedMarket.value = "Lilongwe";
+    if (commodities.value.includes("Maize")) selectedItem.value = "Maize";
+    
+  } catch (err) {
+    console.error("Error fetching options:", err);
+  }
+};
 
-// Auto-update prediction when item changes
-const predictionSummary = computed(() => form.value.item ? predictionData[form.value.item] : "--");
+const fetchPrediction = async () => {
+  if (!selectedItem.value || !selectedMarket.value) return;
+  
+  loading.value = true;
+  try {
+    // 1. Get Prediction
+    const predRes = await api.get(`/ai/predictions/${selectedItem.value}?market=${selectedMarket.value}`);
+    prediction.value = predRes.data;
 
-// Dummy chart data
-const dummyChartData = ref({ dates: ["Jan", "Feb", "Mar", "Apr", "May"], prices: [250, 260, 270, 290, 310] });
+    // 2. Get Historical Data
+    const histRes = await api.get(`/ai/prices/historical/${selectedItem.value}?market=${selectedMarket.value}`);
+    chartData.value = histRes.data;
 
-// Dummy insights data
-const insights = ref({
-  lastMonth: 260,
-  thisMonth: 275,
-  change: 5.7,
-  volatility: "Medium",
-  markets: { Lilongwe: 275, Blantyre: 280, Mzuzu: 270 },
-  recommendation: "Prices are rising. It is better to buy now before next month's increase."
+  } catch (err) {
+    console.error("Error fetching prediction data:", err);
+    chartData.value = { dates: [], prices: [] };
+  } finally {
+    loading.value = false;
+  }
+};
+
+// Helpers for Volatility UI
+const getVolatilityLabel = (increase) => {
+  if (!increase) return "Stable";
+  const abs = Math.abs(increase);
+  if (abs < 2) return "Stable";
+  if (abs < 5) return "Moderate";
+  return "High Volatility";
+};
+
+const getVolatilityColor = (increase) => {
+  const label = getVolatilityLabel(increase);
+  if (label === "Stable") return "bg-green-100 text-green-600";
+  if (label === "Moderate") return "bg-yellow-100 text-yellow-600";
+  return "bg-red-100 text-red-600";
+};
+
+const getVolatilityIcon = (increase) => {
+  const label = getVolatilityLabel(increase);
+  if (label === "Stable") return "🛡️";
+  if (label === "Moderate") return "⚠️";
+  return "⚡";
+};
+
+onMounted(async () => {
+  await fetchOptions();
+  await fetchPrediction();
 });
 </script>
