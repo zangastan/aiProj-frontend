@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full max-w-7xl mx-auto mt-10 p-6">
+  <div class="w-full max-w-7xl mx-auto p-6">
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10">
       <div>

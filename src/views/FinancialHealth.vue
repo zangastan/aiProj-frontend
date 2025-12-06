@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full max-w-6xl mx-auto mt-16 p-6">
+  <div class="w-full max-w-6xl mx-auto p-6">
     <div class="flex flex-col md:flex-row justify-between items-end mb-8">
       <div>
         <h1 class="text-4xl font-bold text-amber-900 mb-2">Financial Health</h1>

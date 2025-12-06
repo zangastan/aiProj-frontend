@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full max-w-7xl mx-auto mt-16 p-6">
+  <div class="w-full max-w-7xl mx-auto p-6">
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10">
       <div>
@@ -7,15 +7,18 @@
         <p class="text-gray-600 mt-2 text-lg">Here's what's happening with your finances today.</p>
       </div>
       <div class="mt-4 md:mt-0">
-        <router-link to="/expenses" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg transition-all flex items-center gap-2">
-          <span>+</span> Add Expense
+        <router-link to="/expenses" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg transition-all flex flex-col items-center gap-2">
+          <p class="text-lg">Income: MK {{ userTotalIcome.toLocaleString() }}</p> 
+          <span class="bg-white/60 p-2 rounded-md  cursor-pointer">Update Income</span> 
         </router-link>
+
+       
       </div>
     </div>
 
     <!-- Main Stats Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-      <div class=" p-6 bg-yellow-700/40 rounded-2xl shadow-md border-b-4 border-amber-500">
+      <div class=" p-6 bg-amber-900/40 rounded-2xl shadow-md border-b-4 border-amber-500">
         <div class="flex justify-between items-start mb-4">
           <div>
             <p class="text-gray-500 font-medium text-sm uppercase">Total Balance</p>
@@ -30,7 +33,7 @@
         </p>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-red-500">
+      <div class="bg-amber-900/40 p-6 rounded-2xl shadow-md border-b-4 border-red-500">
         <div class="flex justify-between items-start mb-4">
           <div>
             <p class="text-gray-500 font-medium text-sm uppercase">Monthly Expenses</p>
@@ -45,7 +48,7 @@
         </p>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-green-500">
+      <div class="bg-amber-900/40 p-6 rounded-2xl shadow-md border-b-4 border-green-500">
         <div class="flex justify-between items-start mb-4">
           <div>
             <p class="text-gray-500 font-medium text-sm uppercase">Financial Health</p>
@@ -58,7 +61,7 @@
         <router-link to="/recommendations" class="text-green-600 text-sm font-bold hover:underline">View Report →</router-link>
       </div>
 
-      <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-blue-500">
+      <div class="bg-amber-900/40 p-6 rounded-2xl shadow-md border-b-4 border-blue-500">
         <div class="flex justify-between items-start mb-4">
           <div>
             <p class="text-gray-500 font-medium text-sm uppercase">Savings Rate</p>
@@ -76,7 +79,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <!-- Recent Transactions -->
-      <div class="lg:col-span-2 bg-white rounded-2xl shadow-md p-6">
+      <div class="lg:col-span-2 bg-amber-900/40 rounded-2xl shadow-md p-6">
         <div class="flex justify-between items-center mb-6">
           <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
           <router-link to="/expenses" class="text-amber-600 font-semibold hover:text-amber-800">View All</router-link>
@@ -122,23 +125,23 @@
         </div>
 
         <!-- Quick Links -->
-        <div class="bg-white rounded-2xl shadow-md p-6">
+        <div class="bg-white/60 rounded-2xl shadow-md p-6">
           <h2 class="text-xl font-bold text-amber-900 mb-4">Quick Access</h2>
           <div class="grid grid-cols-2 gap-3">
-            <router-link to="/prediction" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-center transition-colors">
-              <span class="block text-2xl mb-1">🔮</span>
-              Predictions
+            <router-link to="/prediction" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-200 text-indigo-700 font-semibold text-center transition-colors">
+              <span class="block text-2xl mb-1"><img :src="financesIcon" alt="" class="w-10 h-10 m-auto"></span>
+              Price Predictions
             </router-link>
             <router-link to="/advices" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-center transition-colors">
-              <span class="block text-2xl mb-1">💡</span>
-              Advices
+              <span class="block text-2xl mb-1"><img :src="predictionIcons" alt="" class="w-10 h-10 m-auto"></span>
+              Personalized Advices
             </router-link>
-            <router-link to="/categories" class="p-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold text-center transition-colors">
-              <span class="block text-2xl mb-1">🏷️</span>
-              Categories
+            <router-link to="/expenses" class="p-3 rounded-xl bg-gray-50 hover:bg-indigo-300 text-gray-700 font-semibold text-center transition-colors">
+              <span class="block text-2xl mb-1"><img :src="expenses" alt="" class="w-10 h-10 m-auto"></span>
+              Expenses
             </router-link>
             <router-link to="/profile" class="p-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold text-center transition-colors">
-              <span class="block text-2xl mb-1">👤</span>
+              <span class="block text-2xl mb-1"><img :src="profileUserIcon" alt="" class="w-10 h-10 m-auto"></span>
               Profile
             </router-link>
           </div>
@@ -152,12 +155,20 @@
 import { ref, onMounted, computed } from "vue";
 import axios from 'axios';
 import { baseUrl } from '../utils/baseUrl';
+import expenses from "../assets/corp-interest-expenses-svgrepo-com.svg";
+import menuIcon from "../assets/menu-icon.svg";
+import closeIcon from "../assets/close-x-svgrepo-com.svg";
+import home from "../assets/home-svgrepo-com.svg";
+import predictionIcons from "../assets/ai-explainability-svgrepo-com.svg";
+import financesIcon from "../assets/financial-bars-stats-svgrepo-com.svg";
+import profileUserIcon from "../assets/profile-circle-svgrepo-com.svg";
 
 const user = ref({});
 const loading = ref(true);
 
 // Reactive State
 const balance = ref(0);
+const userTotalIcome = ref(0);
 const monthlyExpenses = ref(0);
 const financialHealth = ref({ score: 0, status: 'Calculating...' });
 const savingsGoal = ref(0); // This would ideally come from a goals API
@@ -193,6 +204,7 @@ const fetchData = async () => {
 
     // 3. Get Income to calculate Balance
     const incomeRes = await axios.get(`${baseUrl}/income/current`, config);
+    userTotalIcome.value = incomeRes.data.total;
     const totalIncome = incomeRes.data.total;
     
     // Calculate Balance (Income - Expenses) - simplified for now
