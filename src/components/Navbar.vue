@@ -1,12 +1,12 @@
 <template>
-  <div class="z-40 w-full sticky top-0 backdrop-blur-2xl">
+  <div class="z-0 w-full sticky top-0 backdrop-blur-2xl">
     <div class="flex flex-row p-2 justify-between items-center-safe">
       <img
         @click="openNavigation"
         :src="menuIcon"
-        class="object-cover h-6 w-8 ml-4 text-amber-600 cursor-pointer"
+        class="object-cover h-6 w-6 ml-4 text-amber-600 cursor-pointer"
       />
-      <p class="text-xl font-semibold text-amber-700 text-center md:text-2xl">
+      <p class="text-xl font-sans text-amber-700 text-center md:text-red-900">
         {{ route.name }}
       </p>
       <router-link
@@ -22,20 +22,20 @@
     v-if="openNav"
     class="z-50 w-full h-full transition-all duration-75 backdrop-blur-xs fixed top-0"
   >
-    <div class="flex flex-col w-80 h-full p-5 bg-amber-800/80 gap-10">
+    <div class="flex flex-col w-80 h-full p-5 bg-[#74543c]  gap-10">
       <div class="flex flex-row align-items-middle gap-6 justify-center alight">
         <img
           :src="profileUserIcon"
-          class="h-16 w-16 bg-amber-600/80 rounded-full cover"
+          class="h-16 w-16 bg-[#c09c82] rounded-full cover"
         />
         <div class="flex flex-col text-white">
-          <p class="text-lg font-bold">{{ user?.full_name || 'Guest' }}</p>
-          <p class="text-sm text-leading">{{ user?.email || 'Guest' }}</p>
+          <p class="text-md font-bold">{{ user?.full_name || 'Guest' }}</p>
+          <p class="text-xs text-leading">{{ user?.email || 'Guest' }}</p>
         </div>
         <img
           @click="openNavigation"
           :src="closeIcon"
-          class="w-8 h-8 cursor-pointer"
+          class="w-6 h-6 cursor-pointer"
         />
       </div>
       <hr class="w-full text-white" />
@@ -44,7 +44,7 @@
         <router-link
           @click="openNavigation"
           to="/dashboard"
-          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+          class="flex flex-row gap-4 bg-[#c09c82]  p-2 text-white text-lg rounded-lg cursor-pointer items-center-safe"
         >
           <img :src="home" class="h-8 w-8" />
           Dashboard
@@ -52,7 +52,7 @@
         <router-link
           @click="openNavigation"
           to="/expenses"
-          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer items-center-safe"
         >
           <img :src="expenses" class="h-8 w-8" />
           Expenses
@@ -60,7 +60,7 @@
         <router-link
           @click="openNavigation"
           to="/prediction"
-          class="p-2 flex flex-row gap-4 text-white text-lg bg-amber-600 rounded-lg cursor-pointer"
+          class="p-2 flex flex-row gap-4 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer"
         >
           <img :src="predictionIcons" class="h-8 w-8" />
           Predictions</router-link
@@ -68,7 +68,7 @@
         <router-link
           @click="openNavigation"
           to="/recommendations"
-          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer items-center-safe"
         >
           <img :src="financesIcon" class="h-8 w-8" />
           Recommendations
@@ -76,7 +76,7 @@
         <router-link
           @click="openNavigation"
           to="/advices"
-          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer items-center-safe"
         >
           <img :src="financesIcon" class="h-8 w-8" />
           Advices
@@ -84,7 +84,7 @@
         <router-link
           @click="openNavigation"
           to="/financial-health"
-          class="flex flex-row p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer gap-2 items-center-safe"
+          class="flex flex-row p-2 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer gap-2 items-center-safe"
           >
                <img :src="financesIcon" class="h-8 w-8"/>
           Financial Health</router-link
@@ -92,7 +92,7 @@
       <router-link
           @click="openNavigation"
           to="/profile"
-          class="flex flex-row gap-4 p-2 text-white text-lg bg-amber-600 rounded-lg cursor-pointer items-center-safe"
+          class="flex flex-row gap-4 p-2 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer items-center-safe"
         >
        <img :src="profileUserIcon" class="h-8 w-8"/>
           Profile
@@ -101,7 +101,7 @@
 
         <a
           @click="handleLogout"
-          class="flex flex-row p-2 text-white text-lg bg-red-600 rounded-lg cursor-pointer gap-5 fixed bottom-5"
+          class="flex flex-row p-2 text-white text-lg bg-[#e75e34] rounded-lg cursor-pointer gap-5 fixed bottom-5"
         >
           <img :src="logoutIcon" class="h-8 w-8"/>
           <span v-if="openNav" class="ml-2">Logout</span>

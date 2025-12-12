@@ -14,9 +14,9 @@
       <!-- Left Column: Forms and Charts -->
       <div class="lg:col-span-2 space-y-6">
         <!-- Add Expense Card -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-amber-500">
+        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-amber-500">
           <div class="flex items-center gap-2 mb-6">
-            <span class="text-2xl">💸</span>
+            <!-- <span class="text-2xl">💸</span> -->
             <h2 class="text-2xl font-bold text-amber-900">Add New Expense</h2>
           </div>
 
@@ -28,32 +28,33 @@
               <input
                 type="date"
                 v-model="form.date"
-                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                class="w-full px-4 py-3 border-1 border-[#474747] rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
               />
             </div>
 
+            <div class="flex flex-row gap-4">
             <!-- Item -->
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2">Item</label>
               <select
                 v-model="form.item"
-                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                class="w-full px-4 py-3 border-1 border-[#474747] rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
               >
                 <option value="">-- SELECT ITEM --</option>
                 <option value="Rice">Rice</option>
                 <option value="Maize">Maize</option>
                 <option value="Sugar">Sugar</option>
-                <option value="Cooking Oil">Cooking Oil</option>
-                <option value="Beans">Beans</option>
-                <option value="Vegetables">Vegetables</option>
-                <option value="Meat">Meat</option>
-                <option value="Fish">Fish</option>
+                <!-- <option value="Cooking Oil">Cooking Oil</option> -->
+                <!-- <option value="Beans">Beans</option>
+                <option value="Vegetables">Vegetables</option> -->
+                <!-- <option value="Meat">Meat</option>
+                <option value="Fish">Fish</option> -->
                 <option value="Electricity">Electricity</option>
                 <option value="Water">Water</option>
                 <option value="Transport">Transport</option>
                 <option value="Entertainment">Entertainment</option>
                 <option value="Healthcare">Healthcare</option>
-                <option value="Education">Education</option>
+                <!-- <option value="Education">Education</option> -->
               </select>
             </div>
 
@@ -64,9 +65,11 @@
                 type="number"
                 v-model="form.amount"
                 placeholder="Enter amount"
-                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                class="w-full px-4 py-3 border-1 border-[#474747] rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
               />
             </div>
+            </div>
+
 
             <!-- Category Display (Auto-assigned) -->
             <div class="md:col-span-2" v-if="form.item">
@@ -82,7 +85,7 @@
           <div class="text-right">
             <button
               @click="addExpense"
-              class="px-8 py-3 text-white font-bold bg-amber-600 hover:bg-amber-700 rounded-xl shadow-lg transition-all hover:scale-105"
+              class="px-4 py-3 text-white font-bold bg-amber-600 hover:bg-amber-700 rounded-xl shadow-lg transition-all hover:scale-105"
             >
               Add Expense
             </button>
@@ -92,14 +95,14 @@
         <!-- Visual Charts -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Pie Chart - Category Breakdown -->
-          <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-purple-500">
+          <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-purple-500">
             <h3 class="text-lg font-bold text-amber-900 mb-4">Spending by Category</h3>
             <Pie v-if="chartData.pie.labels.length > 0" :data="chartData.pie" :options="chartOptions.pie" />
             <p v-else class="text-center text-gray-500 py-8">No data yet</p>
           </div>
 
           <!-- Bar Chart - Weekly Trend -->
-          <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-blue-500">
+          <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-blue-500">
             <h3 class="text-lg font-bold text-amber-900 mb-4">Spending Trend</h3>
             <Line v-if="chartData.line.labels.length > 0" :data="chartData.line" :options="chartOptions.line" />
             <p v-else class="text-center text-gray-500 py-8">No data yet</p>
@@ -107,7 +110,7 @@
         </div>
 
         <!-- Expense List Card -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-indigo-500">
+        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-indigo-500">
           <div class="flex items-center gap-2 mb-6">
             <span class="text-2xl">📋</span>
             <h2 class="text-2xl font-bold text-amber-900">Recent Expenses</h2>
@@ -123,7 +126,7 @@
             <div
               v-for="(expense, index) in expenses.slice(0, 10)"
               :key="index"
-              class="flex items-center justify-between p-4 hover:bg-gray-50 rounded-xl transition-colors border border-gray-100"
+              class="flex items-center justify-between  p-4 hover:bg-gray-50 rounded-xl transition-colors border border-gray-400"
             >
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold">
@@ -143,7 +146,7 @@
       <!-- Right Column: Income, Stats, and Budget -->
       <div class="space-y-6">
         <!-- Income Card -->
-        <div class="bg-gradient-to-br from-green-600 to-green-700 rounded-2xl shadow-lg p-6 text-white">
+        <div class="bg-gradient-to-br from-green-600 to-green-700/4 rounded-2xl shadow-lg p-6 text-white">
           <div class="flex items-center gap-2 mb-4">
             <span class="text-3xl">💰</span>
             <h2 class="text-xl font-bold">Monthly Income</h2>
@@ -154,7 +157,7 @@
             <h3 class="text-4xl font-bold">MK {{ currentIncome.toLocaleString() }}</h3>
           </div>
 
-          <div class="bg-white/20 rounded-xl p-4 backdrop-blur-sm">
+          <div class="bg-[#ffefd4]/20 rounded-xl p-4 backdrop-blur-sm">
             <label class="block text-sm font-semibold mb-2">Update Income</label>
             <input
               type="number"
@@ -164,7 +167,7 @@
             />
             <button
               @click="updateIncome"
-              class="w-full bg-white text-green-700 px-4 py-3 rounded-lg font-bold hover:bg-green-50 transition-colors"
+              class="w-full bg-[#ffefd4] text-green-700 px-4 py-3 rounded-lg font-bold hover:bg-green-50 transition-colors"
             >
               Update Income
             </button>
@@ -172,7 +175,7 @@
         </div>
 
         <!-- Spending Summary -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-orange-500">
+        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-orange-500">
           <h3 class="text-lg font-bold text-amber-900 mb-4">Spending Summary</h3>
           
           <div class="space-y-3">
@@ -192,7 +195,7 @@
         </div>
 
         <!-- Quick Stats -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-purple-500">
+        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-purple-500">
           <h3 class="text-lg font-bold text-amber-900 mb-4">Financial Overview</h3>
           
           <div class="space-y-4">
@@ -224,7 +227,7 @@
         </div>
 
         <!-- Budget Management -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-b-4 border-pink-500">
+        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-pink-500">
           <h3 class="text-lg font-bold text-amber-900 mb-4">Budget Tracker</h3>
           
           <!-- Add Budget Form -->
@@ -241,7 +244,7 @@
             />
             <button 
               @click="addBudget"
-              class="w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700"
+              class="w-full bg-[#cc863b] text-white py-2 rounded-lg font-semibold hover:bg-pink-700"
             >
               Set Budget
             </button>
@@ -272,7 +275,7 @@
         </div>
 
         <!-- Quick Actions -->
-        <div class="bg-white rounded-2xl shadow-md p-6">
+        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6">
           <h3 class="text-lg font-bold text-amber-900 mb-4">Quick Actions</h3>
           <div class="space-y-3">
             <router-link
@@ -485,7 +488,8 @@ const updateCharts = (analytics) => {
     datasets: [{
       data: amounts,
       backgroundColor: [
-        '#F59E0B', '#EF4444', '#3B82F6', '#10B981', '#8B5CF6', '#EC4899', '#F97316', '#6B7280'
+        // 2 - utilities ,  1 - Food , 3 - Entertainment, 4 - Healthcare
+        '#E4721D', '#EF4444', '#7A44B8', '#54B844', '#8B5CF6', '#EC4899', '#F97316', '#6B7280'
       ]
     }]
   };
