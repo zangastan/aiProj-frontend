@@ -87,10 +87,15 @@
               @click="addExpense"
               class="px-4 py-3 text-white font-bold bg-amber-600 hover:bg-amber-700 rounded-xl shadow-lg transition-all hover:scale-105"
             >
-              Add Expense
+              {{isLoadingNewExpense ? "Adding New Expense..." : "Add new expense"}}
             </button>
           </div>
         </div>
+
+    <div v-if="isLoadingPage" class="flex flex-col justify-center items-center py-20">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-600"></div>
+      <span>Loading User Expenses</span>
+    </div>
 
         <!-- Visual Charts -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -142,11 +147,11 @@
           </div>
         </div>
       </div>
-
+      
       <!-- Right Column: Income, Stats, and Budget -->
-      <div class="space-y-6">
+      <div v-if="!isLoadingPage" class="space-y-6">
         <!-- Income Card -->
-        <div class="bg-gradient-to-br from-green-600 to-green-700/4 rounded-2xl shadow-lg p-6 text-white">
+        <div class="bg-amber-600/67 rounded-2xl shadow-lg p-6 text-white">
           <div class="flex items-center gap-2 mb-4">
             <span class="text-3xl">💰</span>
             <h2 class="text-xl font-bold">Monthly Income</h2>
@@ -169,7 +174,7 @@
               @click="updateIncome"
               class="w-full bg-[#ffefd4] text-green-700 px-4 py-3 rounded-lg font-bold hover:bg-green-50 transition-colors"
             >
-              Update Income
+              {{isLoadingUpdateIncome ? "Updating income..." :  "Update Income"}}
             </button>
           </div>
         </div>
@@ -292,7 +297,8 @@
             </router-link>
           </div>
         </div>
-      </div>
+    </div>
+
     </div>
   </div>
 </template>
@@ -308,6 +314,8 @@ import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, PointElement,
 ChartJS.register(ArcElement, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 const token = localStorage.getItem("access_token");
+const isLoadingPage = ref(false)
+const isLoadingNewExpense = ref(false)
 
 const expenses = ref([]);
 const currentIncome = ref(0);
@@ -442,6 +450,7 @@ const formatDate = (dateString) => {
 // Fetch all data
 const fetchData = async () => {
   try {
+    isLoadingPage.value = true;
     // Fetch expenses
     const expRes = await axios.get(`${baseUrl}/expenses`, { 
       headers: { Authorization: `Bearer ${token}` } 
@@ -471,7 +480,7 @@ const fetchData = async () => {
       headers: { Authorization: `Bearer ${token}` }
     });
     updateCharts(analyticsRes.data);
-
+    isLoadingPage.value = false;
   } catch (err) {
     console.error("Error fetching data:", err);
   }
@@ -518,6 +527,7 @@ const addExpense = async () => {
     return;
   }
 
+  isLoadingNewExpense.value = true;
   try {
     const category = getCategory(form.value.item);
     
@@ -542,6 +552,7 @@ const addExpense = async () => {
     };
 
     // Refresh data to update charts and summaries
+    isLoadingNewExpense.value = true;
     await fetchData();
     
   } catch (err) {
@@ -550,6 +561,7 @@ const addExpense = async () => {
   }
 };
 
+const isLoadingUpdateIncome = ref(false)
 const updateIncome = async () => {
   if (!newIncome.value || newIncome.value <= 0) {
     alert("Please enter a valid income amount");
@@ -557,6 +569,7 @@ const updateIncome = async () => {
   }
 
   try {
+    isLoadingUpdateIncome.value = true;
     const today = new Date().toISOString().split('T')[0];
     
     await axios.post(`${baseUrl}/income`, {
@@ -567,10 +580,12 @@ const updateIncome = async () => {
       headers: { Authorization: `Bearer ${token}` } 
     });
     
+    isLoadingUpdateIncome. value = false;
+
     currentIncome.value = Number(newIncome.value);
     newIncome.value = "";
     
-    alert("Income updated successfully!");
+    // alert("Income updated successfully!");
   } catch (err) {
     console.error("Error updating income:", err);
     alert("Failed to update income. Please try again.");
