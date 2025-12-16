@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SmartPurchase</string>
+    <string name="title_activity_main">SmartPurchase</string>
+    <string name="package_name">com.smartpurchase</string>
+    <string name="custom_url_scheme">com.smartpurchase</string>
+</resources>
