@@ -1,6 +1,6 @@
 <!-- Expenses Page with Full Backend Integration and Charts -->
 <template>
-  <div class="w-full max-w-7xl mx-auto p-6">
+  <div class="w-full m-auto max-w-7xl mx-auto p-6">
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10">
       <div>
@@ -54,6 +54,7 @@
                 <option value="Transport">Transport</option>
                 <option value="Entertainment">Entertainment</option>
                 <option value="Healthcare">Healthcare</option>
+                <option value="Shopping">Shopping</option>
                 <!-- <option value="Education">Education</option> -->
               </select>
             </div>
@@ -98,7 +99,7 @@
     </div>
 
         <!-- Visual Charts -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div v-if="!isLoadingPage" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Pie Chart - Category Breakdown -->
           <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-purple-500">
             <h3 class="text-lg font-bold text-amber-900 mb-4">Spending by Category</h3>
@@ -107,7 +108,7 @@
           </div>
 
           <!-- Bar Chart - Weekly Trend -->
-          <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-blue-500">
+          <div v-if="!isLoadingPage" class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-blue-500">
             <h3 class="text-lg font-bold text-amber-900 mb-4">Spending Trend</h3>
             <Line v-if="chartData.line.labels.length > 0" :data="chartData.line" :options="chartOptions.line" />
             <p v-else class="text-center text-gray-500 py-8">No data yet</p>
@@ -115,7 +116,7 @@
         </div>
 
         <!-- Expense List Card -->
-        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-indigo-500">
+        <div v-if="!isLoadingPage" class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-indigo-500">
           <div class="flex items-center gap-2 mb-6">
             <span class="text-2xl">📋</span>
             <h2 class="text-2xl font-bold text-amber-900">Recent Expenses</h2>
@@ -142,7 +143,7 @@
                   <p class="text-xs text-gray-500">{{ formatDate(expense.date) }} • {{ expense.category }}</p>
                 </div>
               </div>
-              <span class="font-bold text-gray-800 text-lg">-MK {{ expense.amount }}</span>
+              <span class="font-bold text-gray-800 text-lg">MK {{ expense.amount }}</span>
             </div>
           </div>
         </div>
@@ -246,12 +247,13 @@
               v-model="budgetForm.amount" 
               placeholder="Budget amount"
               class="w-full px-3 py-2 rounded-lg border mb-2"
+              required
             />
             <button 
               @click="addBudget"
               class="w-full bg-[#cc863b] text-white py-2 rounded-lg font-semibold hover:bg-pink-700"
             >
-              Set Budget
+             {{isLoadingNewExpense ? "Setting budget..." : "Set Budget"}}
             </button>
           </div>
 
@@ -261,7 +263,7 @@
               <div class="flex justify-between items-center mb-2">
                 <span class="font-semibold text-gray-800">{{ budget.category }}</span>
                 <span class="text-sm" :class="budget.percentage > 100 ? 'text-red-600' : 'text-green-600'">
-                  {{ budget.percentage.toFixed(0) }}%
+                  {{ budget.percentage.toFixed(0)  }}%
                 </span>
               </div>
               <div class="w-full bg-gray-200 rounded-full h-2 mb-1">
@@ -316,6 +318,7 @@ ChartJS.register(ArcElement, CategoryScale, LinearScale, PointElement, LineEleme
 const token = localStorage.getItem("access_token");
 const isLoadingPage = ref(false)
 const isLoadingNewExpense = ref(false)
+const isLoadingNewBudget = ref(false)
 
 const expenses = ref([]);
 const currentIncome = ref(0);
@@ -343,7 +346,8 @@ const categoryMap = {
   'Transport': 'Transport',
   'Entertainment': 'Entertainment',
   'Healthcare': 'Healthcare',
-  'Education': 'Education'
+  'Education': 'Education',
+  'Shopping': 'Shopping'
 };
 
 const categories = ['Food', 'Utilities', 'Transport', 'Entertainment', 'Healthcare', 'Education', 'Shopping', 'Other'];
@@ -522,12 +526,14 @@ onMounted(async () => {
 
 const addExpense = async () => {
   // Validate form
+    isLoadingNewExpense.value = true;
   if (!form.value.date || !form.value.item || !form.value.amount) {
     alert("Please fill in all fields");
+      isLoadingNewExpense.value = false;
     return;
   }
 
-  isLoadingNewExpense.value = true;
+
   try {
     const category = getCategory(form.value.item);
     
@@ -541,7 +547,7 @@ const addExpense = async () => {
     const res = await axios.post(`${baseUrl}/expenses`, payload, { 
       headers: { Authorization: `Bearer ${token}` } 
     });
-    
+    isLoadingNewExpense.value = true;
     expenses.value.unshift(res.data);
     
     // Reset form
@@ -552,8 +558,8 @@ const addExpense = async () => {
     };
 
     // Refresh data to update charts and summaries
-    isLoadingNewExpense.value = true;
-    await fetchData();
+   
+    // await fetchData();
     
   } catch (err) {
     console.error("Error adding expense:", err);
@@ -563,13 +569,14 @@ const addExpense = async () => {
 
 const isLoadingUpdateIncome = ref(false)
 const updateIncome = async () => {
+     isLoadingUpdateIncome.value = true;
   if (!newIncome.value || newIncome.value <= 0) {
     alert("Please enter a valid income amount");
     return;
   }
 
   try {
-    isLoadingUpdateIncome.value = true;
+ 
     const today = new Date().toISOString().split('T')[0];
     
     await axios.post(`${baseUrl}/income`, {
@@ -593,10 +600,13 @@ const updateIncome = async () => {
 };
 
 const addBudget = async () => {
+   isLoadingNewBudget.value = true;
   if (!budgetForm.value.category || !budgetForm.value.amount) {
     alert("Please select a category and enter an amount");
     return;
   }
+
+ 
 
   try {
     const currentMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
@@ -609,6 +619,7 @@ const addBudget = async () => {
       headers: { Authorization: `Bearer ${token}` }
     });
 
+     isLoadingNewBudget.value = false;
     // Reset form
     budgetForm.value = {
       category: "",
@@ -616,9 +627,10 @@ const addBudget = async () => {
     };
 
     // Refresh budgets
+   
     await fetchData();
     
-    alert("Budget set successfully!");
+    // alert("Budget set successfully!");
   } catch (err) {
     console.error("Error setting budget:", err);
     alert("Failed to set budget. Please try again.");

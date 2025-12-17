@@ -46,11 +46,11 @@
         </p>
       </div>
 
-      <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-amber-500">
+      <!-- <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-amber-500">
         <p class="text-gray-500 text-sm font-medium uppercase mb-1">Debt Ratio</p>
         <h4 class="text-2xl font-bold text-gray-900">{{ healthData.debt_ratio }}%</h4>
         <p class="text-green-500 text-sm mt-2">Low Impact</p>
-      </div>
+      </div> -->
 
       <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-purple-500">
         <p class="text-gray-500 text-sm font-medium uppercase mb-1">Emergency Fund</p>

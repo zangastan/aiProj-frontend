@@ -15,9 +15,8 @@
       <div class="mt-4 md:mt-0">
         <router-link
           to="/expenses"
-          class=" text-white px-8 py-3 rounded-xl font-bold transition-all"
+          class="text-white px-8 py-3 rounded-xl font-bold transition-all"
         >
-
           <span class="bg-amber-600 p-2 rounded-md cursor-pointer"
             >Update Income</span
           >
@@ -50,7 +49,7 @@
       </div>
       <!--here -->
       <div
-        class=" bg-[#ffefd4] p-6 rounded-2xl shadow-md border-b-4 border-red-500"
+        class="bg-[#ffefd4] p-6 rounded-2xl shadow-md border-b-4 border-red-500"
       >
         <div class="flex justify-between items-start mb-4">
           <div>
@@ -74,7 +73,7 @@
       </div>
       <!--here -->
       <div
-        class=" bg-[#ffefd4] p-6 rounded-2xl shadow-md border-b-4 border-green-500"
+        class="bg-[#ffefd4] p-6 rounded-2xl shadow-md border-b-4 border-green-500"
       >
         <div class="flex justify-between items-start mb-4">
           <div>
@@ -97,7 +96,7 @@
       </div>
       <!--here -->
       <div
-        class=" bg-[#ffefd4] p-6 rounded-2xl shadow-md border-b-4 border-blue-500"
+        class="bg-[#ffefd4] p-6 rounded-2xl shadow-md border-b-4 border-blue-500"
       >
         <div class="flex justify-between items-start mb-4">
           <div>
@@ -119,62 +118,53 @@
           ></div>
         </div>
       </div>
-    <div class="grid  grid-cols-1 grid-items-start lg:grid-cols-3 gap-8">
-<!-- Recent Transactions -->
-<div class="lg:col-span-2 bg-[#ffefd4] rounded-2xl shadow-md p-6 h-fit">
-  <div class="flex justify-between items-center mb-6">
-    <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
 
-    <div class="grid  grid-cols-1 grid-items-start lg:grid-cols-3 gap-8">
-<!-- Recent Transactions -->
-<div class="lg:col-span-2 bg-[#ffefd4] rounded-2xl shadow-md p-6 h-fit">
-  <div class="flex justify-between items-center mb-6">
-    <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
+      <!-- Quick Actions & Insights here -->
+    </div>
 
-    <router-link
-      to="/expenses"
-      class="text-amber-600 font-semibold hover:text-amber-800"
-    >
-      View All
-    </router-link>
-  </div>
-
-  <div v-if="recentTransactions.length" class="space-y-4">
-    <div
-      v-for="(tx, i) in recentTransactions"
-      :key="tx.id ?? i"
-      class="flex items-center justify-between p-3 border border-gray-400 rounded-xl
-             hover:bg-gray-50 transition-colors"
-    >
-      <div class="flex items-center gap-4">
-        <div
-          class="w-10 h-10 rounded-full flex items-center justify-center text-xl"
-          :class="tx.iconBg"
-        >
-          {{ tx.icon }}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Recent Transactions -->
+      <div class="lg:col-span-2 bg-amber-900/40 rounded-2xl shadow-md p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
+          <router-link
+            to="/expenses"
+            class="text-amber-600 font-semibold hover:text-amber-800"
+            >View All</router-link
+          >
         </div>
 
-        <div>
-          <p class="font-bold text-gray-800">{{ tx.title }}</p>
-          <p class="text-xs text-gray-500">
-            {{ tx.date }} • {{ tx.category }}
-          </p>
+        <div v-if="recentTransactions.length > 0" class="space-y-4">
+          <div
+            v-for="(tx, i) in recentTransactions"
+            :key="i"
+            class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors border border-gray-100"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-10 h-10 rounded-full flex items-center justify-center text-xl"
+                :class="tx.iconBg"
+              >
+                {{ tx.icon }}
+              </div>
+              <div>
+                <p class="font-bold text-gray-800">{{ tx.title }}</p>
+                <p class="text-xs text-gray-500">
+                  {{ tx.date }} • {{ tx.category }}
+                </p>
+              </div>
+            </div>
+            <span class="font-bold text-gray-800">
+              MK {{ Math.abs(tx.amount).toLocaleString() }}
+            </span>
+          </div>
+        </div>
+        <div v-else class="text-center py-10 text-gray-500">
+          No recent transactions found.
         </div>
       </div>
 
-      <span class="font-bold text-gray-800 whitespace-nowrap">
-        -MK {{ Math.abs(tx.amount).toLocaleString() }}
-      </span>
-    </div>
-  </div>
-
-  <div v-else class="text-center py-10 text-gray-500">
-    No recent transactions found.
-  </div>
-</div>
-
-
-      <!-- Quick Actions & Insights here -->
+      <!-- Quick Actions & Insights -->
       <div class="space-y-6">
         <!-- AI Insight -->
         <div
@@ -246,6 +236,16 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div
+    v-if="notUpdated"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+  >
+    <div class="bg-white p-6 rounded-md w-80 shadow-lg text-center">
+      <h1 class="text-lg font-semibold">
+        Please update the income before you proceed.
+      </h1>
     </div>
   </div>
 </div>
@@ -264,6 +264,11 @@ import home from "../assets/home-svgrepo-com.svg";
 import predictionIcons from "../assets/ai-explainability-svgrepo-com.svg";
 import financesIcon from "../assets/financial-bars-stats-svgrepo-com.svg";
 import profileUserIcon from "../assets/profile-circle-svgrepo-com.svg";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const notUpdated = ref(false);
 
 const user = ref({});
 const loading = ref(true);
@@ -314,6 +319,16 @@ const fetchData = async () => {
     const incomeRes = await axios.get(`${baseUrl}/income/current`, config);
     userTotalIcome.value = incomeRes.data.total;
     const totalIncome = incomeRes.data.total;
+    console.log(balance.value);
+    if (balance.value <= 0) {
+      // alert("your income is greater than zero you will be redicted", userTotalIcome.value);
+      notUpdated.value = true;
+
+      setTimeout(() => {
+        router.push("/expenses");
+        notUpdated.value = false;
+      }, 3000);
+    }
 
     // Calculate Balance (Income - Expenses) - simplified for now
     // Ideally balance should be cumulative, but for this MVP we'll use (Monthly Income - Monthly Expenses)
