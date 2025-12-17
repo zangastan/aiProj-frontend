@@ -75,36 +75,53 @@
           <div class="bg-blue-600 h-2.5 rounded-full" :style="`width: ${financialHealth.savings_rate}%`"></div>
         </div>
       </div>
-    </div>
+    <div class="grid  grid-cols-1 grid-items-start lg:grid-cols-3 gap-8">
+<!-- Recent Transactions -->
+<div class="lg:col-span-2 bg-[#ffefd4] rounded-2xl shadow-md p-6 h-fit">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <!-- Recent Transactions -->
-      <div class="lg:col-span-2 bg-amber-900/40 rounded-2xl shadow-md p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
-          <router-link to="/expenses" class="text-amber-600 font-semibold hover:text-amber-800">View All</router-link>
+    <router-link
+      to="/expenses"
+      class="text-amber-600 font-semibold hover:text-amber-800"
+    >
+      View All
+    </router-link>
+  </div>
+
+  <div v-if="recentTransactions.length" class="space-y-4">
+    <div
+      v-for="(tx, i) in recentTransactions"
+      :key="tx.id ?? i"
+      class="flex items-center justify-between p-3 border border-gray-400 rounded-xl
+             hover:bg-gray-50 transition-colors"
+    >
+      <div class="flex items-center gap-4">
+        <div
+          class="w-10 h-10 rounded-full flex items-center justify-center text-xl"
+          :class="tx.iconBg"
+        >
+          {{ tx.icon }}
         </div>
-        
-        <div v-if="recentTransactions.length > 0" class="space-y-4">
-          <div v-for="(tx, i) in recentTransactions" :key="i" class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors border border-gray-100">
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full flex items-center justify-center text-xl" :class="tx.iconBg">
-                {{ tx.icon }}
-              </div>
-              <div>
-                <p class="font-bold text-gray-800">{{ tx.title }}</p>
-                <p class="text-xs text-gray-500">{{ tx.date }} • {{ tx.category }}</p>
-              </div>
-            </div>
-            <span class="font-bold text-gray-800">
-              -MK {{ Math.abs(tx.amount).toLocaleString() }}
-            </span>
-          </div>
-        </div>
-        <div v-else class="text-center py-10 text-gray-500">
-          No recent transactions found.
+
+        <div>
+          <p class="font-bold text-gray-800">{{ tx.title }}</p>
+          <p class="text-xs text-gray-500">
+            {{ tx.date }} • {{ tx.category }}
+          </p>
         </div>
       </div>
+
+      <span class="font-bold text-gray-800 whitespace-nowrap">
+        -MK {{ Math.abs(tx.amount).toLocaleString() }}
+      </span>
+    </div>
+  </div>
+
+  <div v-else class="text-center py-10 text-gray-500">
+    No recent transactions found.
+  </div>
+</div>
 
       <!-- Quick Actions & Insights -->
       <div class="space-y-6">
@@ -147,6 +164,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </template>
