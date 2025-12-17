@@ -86,7 +86,8 @@ const submitForm = async () => {
     
     // Redirect to dashboard after 1 second
     setTimeout(() => {
-      router.push("/dashboard");
+      window.location.href = "/dashboard"
+      //router.push("/dashboard");
     }, 1000);
     
   } catch (error) {

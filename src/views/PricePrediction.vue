@@ -3,13 +3,13 @@
     <!-- Header -->
     <div class="mb-8 text-center">
       <h1 class="text-3xl font-bold text-amber-900">Food Price Prediction Engine</h1>
-      <p class="text-gray-600 mt-2">AI-powered forecasts for food prices in your market.</p>
+      <p class="text-gray-600 mt-2">forecasts for food prices in your market.</p>
     </div>
 
     <!-- Controls Section -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
       <!-- Market Selector -->
-      <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-amber-500">
+      <div class="bg-[#ffefd4] p-6 rounded-2xl shadow-md border-l-4 border-amber-500">
         <label class="block text-sm font-bold text-gray-700 mb-2">Select Market (City)</label>
         <select 
           v-model="selectedMarket" 
@@ -119,8 +119,8 @@ import PriceHistoryChart from "../components/charts/PriceHistoryChart.vue";
 import api from "../api";
 
 const loading = ref(true);
-const markets = ref([]);
-const commodities = ref([]);
+const markets = ref([ "Lilongwe" , "Mzuzu" , "Zomba Boma" , "Nkhatabay Boma" , "Nsanje Boma"]);
+const commodities = ref(["Maize" , "Rice" , "Sugar" , "Potatoes" , "Onions"]);
 const selectedMarket = ref("Lilongwe");
 const selectedItem = ref("Maize");
 const prediction = ref(null);
@@ -132,9 +132,10 @@ const fetchOptions = async () => {
       api.get('/ai/markets'),
       api.get('/ai/commodities')
     ]);
-    markets.value = marketsRes.data;
-    commodities.value = commoditiesRes.data;
-    
+    // markets.value = marketsRes.data;
+    // Lilongwe , Mzuzu , Zomba Boma , Nkhatabay Boma , Nsanje Boma
+    //commodities.value = commoditiesRes.data;
+    // Maize , Rice , Sugar , Potatoes , Onions
     // Set defaults if available
     if (markets.value.includes("Lilongwe")) selectedMarket.value = "Lilongwe";
     if (commodities.value.includes("Maize")) selectedItem.value = "Maize";

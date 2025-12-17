@@ -73,14 +73,14 @@
           <img :src="financesIcon" class="h-8 w-8" />
           Recommendations
         </router-link>
-        <router-link
+        <!-- <router-link
           @click="openNavigation"
           to="/advices"
           class="flex flex-row gap-4 p-2 text-white text-lg bg-[#c09c82]  rounded-lg cursor-pointer items-center-safe"
         >
           <img :src="financesIcon" class="h-8 w-8" />
           Advices
-        </router-link>
+        </router-link> -->
         <router-link
           @click="openNavigation"
           to="/financial-health"
@@ -160,7 +160,8 @@ const handleLogout = () => {
   localStorage.removeItem("access_token");
   user.value = null;
   openNav.value = false;
-  router.push("/login");
+  window.location.href = "/login";
+  //router.push("/login");
 };
 
 onMounted(() => {

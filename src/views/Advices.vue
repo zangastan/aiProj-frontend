@@ -6,7 +6,12 @@
     </div>
 
     <div class="space-y-6">
-      <div v-for="(advice, index) in advices" :key="index" 
+      <div v-if="isLoadingPage" class="flex flex-col justify-center items-center py-20">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-600"></div>
+      <div>Loading advices</div>
+    </div>
+
+      <div v-if="!isLoadingPage" v-for="(advice, index) in advices" :key="index" 
            class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
         <div class="md:flex">
           <div class="md:w-1/3 bg-amber-900/10 flex items-center justify-center p-8">
@@ -24,6 +29,7 @@
         </div>
       </div>
     </div>
+
   </div>
 </template>
 
@@ -32,11 +38,13 @@ import { ref, onMounted } from 'vue';
 import api from '../api';
 
 const advices = ref([]);
-
+const isLoadingPage = ref(false)
 onMounted(async () => {
+  isLoadingPage.value = true;
   try {
     const response = await api.get('/ai/advices');
     advices.value = response.data;
+    isLoadingPage.value = false;
   } catch (error) {
     console.error("Failed to fetch advices:", error);
   }
