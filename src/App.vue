@@ -26,7 +26,7 @@ const isAuth = localStorage.getItem("access_token")
       background-image: url("/bg.jpg");
       background-size: 100%;
       background-blend-mode: darken;
-      background-repeat: no-repeat;
+      background-repeat: repeat;
       background-attachment: fixed;
       background-position: center bottom -300px;
 

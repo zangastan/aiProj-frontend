@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="bg-white w-sm m-auto rounded-xl shadow-lg">
     <div class="flex flex-col max-w-92 m-auto mt-52 p-5 justify-around gap-5">
       <div class="mb-10">
         <h1 class="font-bold text-amber-900 text-center text-4xl font-sans">Login</h1>

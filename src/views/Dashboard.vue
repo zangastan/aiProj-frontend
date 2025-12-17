@@ -119,12 +119,9 @@
           ></div>
         </div>
       </div>
-    <div class="grid  grid-cols-1 grid-items-start lg:grid-cols-3 gap-8">
-<!-- Recent Transactions -->
-<div class="lg:col-span-2 bg-[#ffefd4] rounded-2xl shadow-md p-6 h-fit">
-  <div class="flex justify-between items-center mb-6">
-    <h2 class="text-xl font-bold text-amber-900">Recent Transactions</h2>
+  </div>
 
+<div class="grid  grid-cols-1 grid-items-start lg:grid-cols-3 gap-8">
     <div class="grid  grid-cols-1 grid-items-start lg:grid-cols-3 gap-8">
 <!-- Recent Transactions -->
 <div class="lg:col-span-2 bg-[#ffefd4] rounded-2xl shadow-md p-6 h-fit">
@@ -172,8 +169,7 @@
     No recent transactions found.
   </div>
 </div>
-
-
+</div>
       <!-- Quick Actions & Insights here -->
       <div class="space-y-6">
         <!-- AI Insight -->
@@ -246,9 +242,9 @@
         </div>
       </div>
     </div>
-    </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref, onMounted, computed } from "vue";

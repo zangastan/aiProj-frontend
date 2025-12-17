@@ -553,7 +553,7 @@ const addExpense = async () => {
 
     // Refresh data to update charts and summaries
     isLoadingNewExpense.value = true;
-    await fetchData();
+    //await fetchData();
     
   } catch (err) {
     console.error("Error adding expense:", err);
@@ -616,7 +616,7 @@ const addBudget = async () => {
     };
 
     // Refresh budgets
-    await fetchData();
+    // await fetchData();
     
     alert("Budget set successfully!");
   } catch (err) {

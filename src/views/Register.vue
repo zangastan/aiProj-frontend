@@ -9,7 +9,7 @@
           <input 
             v-model="form.name"
             type="text" 
-            class="w-full p-3 rounded-xl border border-amber-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all bg-white/50"
+            class="w-full p-3 rounded-xl border border-amber-900/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all bg-white/50"
             placeholder="John Doe"
             required
           />
@@ -20,7 +20,7 @@
           <input 
             v-model="form.email"
             type="email" 
-            class="w-full p-3 rounded-xl border border-amber-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all bg-white/50"
+            class="w-full p-3 rounded-xl border border-amber-900/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all bg-white/50"
             placeholder="john@example.com"
             required
           />
@@ -31,7 +31,7 @@
           <input 
             v-model="form.password"
             type="password" 
-            class="w-full p-3 rounded-xl border border-amber-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all bg-white/50"
+            class="w-full p-3 rounded-xl border border-amber-900/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all bg-white/50"
             placeholder="••••••••"
             required
           />
@@ -39,7 +39,7 @@
 
         <button 
           type="submit" 
-          class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg"
+          class="w-full bg-amber-900/60 hover:bg-amber-700 text-white font-bold py-3 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg"
         >
           Sign Up
         </button>
