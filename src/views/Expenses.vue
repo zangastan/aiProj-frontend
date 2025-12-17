@@ -1,6 +1,6 @@
 <!-- Expenses Page with Full Backend Integration and Charts -->
 <template>
-  <div class="w-full max-w-7xl mx-auto p-6">
+  <div class="w-full m-auto max-w-7xl mx-auto p-6">
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10">
       <div>
@@ -98,7 +98,7 @@
     </div>
 
         <!-- Visual Charts -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div v-if="!isLoadingPage" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Pie Chart - Category Breakdown -->
           <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-purple-500">
             <h3 class="text-lg font-bold text-amber-900 mb-4">Spending by Category</h3>
@@ -107,7 +107,7 @@
           </div>
 
           <!-- Bar Chart - Weekly Trend -->
-          <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-blue-500">
+          <div v-if="!isLoadingPage" class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-blue-500">
             <h3 class="text-lg font-bold text-amber-900 mb-4">Spending Trend</h3>
             <Line v-if="chartData.line.labels.length > 0" :data="chartData.line" :options="chartOptions.line" />
             <p v-else class="text-center text-gray-500 py-8">No data yet</p>
@@ -115,7 +115,7 @@
         </div>
 
         <!-- Expense List Card -->
-        <div class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-indigo-500">
+        <div v-if="!isLoadingPage" class="bg-[#ffefd4] rounded-2xl shadow-md p-6 border-b-4 border-indigo-500">
           <div class="flex items-center gap-2 mb-6">
             <span class="text-2xl">📋</span>
             <h2 class="text-2xl font-bold text-amber-900">Recent Expenses</h2>
@@ -142,7 +142,7 @@
                   <p class="text-xs text-gray-500">{{ formatDate(expense.date) }} • {{ expense.category }}</p>
                 </div>
               </div>
-              <span class="font-bold text-gray-800 text-lg">-MK {{ expense.amount }}</span>
+              <span class="font-bold text-gray-800 text-lg">MK {{ expense.amount }}</span>
             </div>
           </div>
         </div>
