@@ -317,15 +317,15 @@ const fetchData = async () => {
     userTotalIcome.value = incomeRes.data.total;
     const totalIncome = incomeRes.data.total;
     console.log(balance.value);
-    if (balance.value <= 0) {
-      // alert("your income is greater than zero you will be redicted", userTotalIcome.value);
-      notUpdated.value = true;
+    // if (balance.value <= 0) {
+    //   // alert("your income is greater than zero you will be redicted", userTotalIcome.value);
+    //   notUpdated.value = true;
 
-      setTimeout(() => {
-        router.push("/expenses");
-        notUpdated.value = false;
-      }, 3000);
-    }
+    //   setTimeout(() => {
+    //     router.push("/expenses");
+    //     notUpdated.value = false;
+    //   }, 3000);
+    // }
 
     // Calculate Balance (Income - Expenses) - simplified for now
     // Ideally balance should be cumulative, but for this MVP we'll use (Monthly Income - Monthly Expenses)
